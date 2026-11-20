@@ -4,6 +4,7 @@ using Dapper;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repository;
 
@@ -12,83 +13,59 @@ public class GroupRepository(DataBase data1) : IGroupRepository
     private DataBase data = data1;
     public async Task<bool> AddGroupAsync(Groups group)
     {
-        using var conn = data.Connection();
-        conn.Open();
-
-        var query = "insert into groups(groupname, courseid, mentorid, startdate, enddate)values(@groupname, @courseid, @mentorid, @startdate, @enddate)";
-        
-        var grou = await conn.ExecuteAsync(query, group);
-        return grou > 0;
+        data.Groupes.Add(group);
+        var res = await data.SaveChangesAsync();
+        return res > 0;
     }
 
     public async Task<bool> DeleteGroupAsync(int id)
     {
-        using var conn = data.Connection();
-        conn.Open();
-
-        var query = "delete from groups where id = @id";
-        
-        var grou = await conn.ExecuteAsync(query, new{id});
-        return grou > 0;
+        var del = await data.Groupes.FirstOrDefaultAsync(x => x.CourseId == id);
+        if(del != null)
+        {
+            data.Groupes.Remove(del);
+        }
+        var res = await data.SaveChangesAsync();
+        return res > 0;
     }
 
     public async Task<int> GetEmptyGroups()
     {
-        using var conn = data.Connection();
-        conn.Open();
-
-        var query = @"select g.* from group g
-        left join studentgroups sg on sg.groupid= g.groupid
-        left join students s on s.studentid = sg.studentid
-        where s.studentid is null";
-
-        var gru = await conn.ExecuteScalarAsync(query);
-        return Convert.ToInt32(gru);
+        return await data.Groupes.Where(x => x.GroupName.Any())
+        .Select(x => x.GroupsId).FirstOrDefaultAsync();
     }
 
 
     public async Task<Groups> GetGroup(int id)
     {
-        using var conn = data.Connection();
-        conn.Open();
-
-        var query = "select * from groups where id = @id";
-        var gru = await conn.QuerySingleAsync(query, new{id});
-        return gru;
+        var res = await data.Groupes.FirstOrDefaultAsync(x => x.GroupsId == id);
+        return res??new();
     }
 
     public async Task<List<Groups>> GetGroups()
     {
-        using var conn = data.Connection();
-        conn.Open();
-
-        var query = "select * from groups";
-        var gru = await conn.QueryAsync<Groups>(query);
-        return gru.ToList();
+        return await data.Groupes.ToListAsync();
     }
 
     public async Task<int> GetStudentsPerGroup()
     {
-        using var conn = data.Connection();
-        conn.Open();
-
-        var query = @"select g.groupname, count(s.*) from group g
-        join studentgroups sg on sg.groupid= g.groupid
-        join students s on s.studentid = sg.studentid";
-
-        var gru = await conn.ExecuteScalarAsync(query);
-        return Convert.ToInt32(gru);
+        return await data.Groupes.CountAsync();
     }
 
 
     public async Task<bool> UpdateGroupAsync(Groups group)
     {
-        using var conn = data.Connection();
-
-        var query = @"update groups set groupname = @groupname, courseid = @courseid, mentorid = @mentorid, startdate = @startdate, enddate = @enddate where id = @id";
-
-        var stud = await conn.ExecuteAsync(query, group);
-        return stud>0;
+        var upd = await data.Groupes.FirstOrDefaultAsync(x => x.GroupsId == group.GroupsId);
+        if(upd != null)
+        {
+            upd.GroupName = group.GroupName;
+            upd.CourseId = group.CourseId;
+            upd.MentorId = group.MentorId;
+            upd.StartDate = group.StartDate;
+            upd.EndDate = group.EndDate;
+        }
+        var res = await data.SaveChangesAsync();
+        return res > 0;
     }
 
 }

@@ -12,5 +12,5 @@ public interface ICourseRepository
     Task<int> GetTotalCoursesCountAsync();
     Task<int> GetStudentsPerCourse();
     Task<int> GetLeastPopularCourses();
-    Task<int> GetTopThreeCourses();
+    Task<List<Course>> GetTopThreeCourses();
 }

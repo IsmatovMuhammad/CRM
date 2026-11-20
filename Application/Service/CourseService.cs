@@ -74,10 +74,10 @@ public class CourseService(ICourseRepository courserepo) : ICourseService
         return new ApiResponse<int>(HttpStatusCode.OK, "Student per course", con);
     }
 
-    public async Task<ApiResponse<int>> GetTopThreeCourses()
+    public async Task<ApiResponse<List<Course>>> GetTopThreeCourses()
     {
         var con = await repository.GetTopThreeCourses();
-        return new ApiResponse<int>(HttpStatusCode.OK, "Top three course. ", con);
+        return new ApiResponse<List<Course>>(HttpStatusCode.OK, "Top three course. ", con);
     }
 
     public async Task<ApiResponse<int>> GetTotalCoursesCountAsync()

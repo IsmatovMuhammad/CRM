@@ -14,5 +14,5 @@ public interface ICourseService
     Task<ApiResponse<int>> GetTotalCoursesCountAsync();
     Task<ApiResponse<int>> GetStudentsPerCourse();
     Task<ApiResponse<int>> GetLeastPopularCourses();
-    Task<ApiResponse<int>> GetTopThreeCourses();
+    Task<ApiResponse<List<Course>>> GetTopThreeCourses();
 }

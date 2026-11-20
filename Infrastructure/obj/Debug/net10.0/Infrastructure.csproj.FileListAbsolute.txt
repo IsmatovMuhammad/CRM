@@ -46,3 +46,5 @@ C:\Users\Мухаммад\Desktop\CRM\Infrastructure\obj\Debug\net10.0\Infrastru
 C:\Users\Мухаммад\Desktop\CRM\Infrastructure\obj\Debug\net10.0\refint\Infrastructure.dll
 C:\Users\Мухаммад\Desktop\CRM\Infrastructure\obj\Debug\net10.0\Infrastructure.pdb
 C:\Users\Мухаммад\Desktop\CRM\Infrastructure\obj\Debug\net10.0\ref\Infrastructure.dll
+C:\Users\Мухаммад\Desktop\CRM\Infrastructure\bin\Debug\net10.0\Infrastructure.runtimeconfig.json
+C:\Users\Мухаммад\Desktop\CRM\Infrastructure\obj\Debug\net10.0\Infrastructure.genruntimeconfig.cache
