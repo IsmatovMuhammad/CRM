@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Dapper;
+using Domain.Filter;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -28,36 +29,36 @@ public class CourseRepository(DataBase dataBase) : ICourseRepository
         return res > 0;
     }
 
-    public async Task<Course> GetCourseAsync(int id)
+    public async Task<Course> GetCourseAsync(CourseFilter courseFilter, int id)
     {
         var res = await data.Courses.FirstOrDefaultAsync(x => x.CourseId == id);
         return res??new();
     }
 
-    public async Task<List<Course>> GetCoursesAsync()
+    public async Task<List<Course>> GetCoursesAsync(CourseFilter courseFilter)
     {
         return await data.Courses.ToListAsync();
     }
 
-    public async Task<int> GetLeastPopularCourses()
+    public async Task<int> GetLeastPopularCourses(CourseFilter courseFilter)
     {
         return await data.Courses.OrderBy(c => c.Title.Count()).
         Select(c => c.CourseId).FirstOrDefaultAsync();
     }
 
 
-    public async Task<int> GetStudentsPerCourse()
+    public async Task<int> GetStudentsPerCourse(CourseFilter courseFilter)
     {
         return await data.Courses.CountAsync();
     }
 
-    public async Task<List<Course>> GetTopThreeCourses()
+    public async Task<List<Course>> GetTopThreeCourses(CourseFilter courseFilter)
     {
         return await data.Courses.Include(x => x.Students)
         .OrderByDescending(x => x.Students!.Count()).Take(3).ToListAsync();
     }
 
-    public async Task<int> GetTotalCoursesCountAsync()
+    public async Task<int> GetTotalCoursesCountAsync(CourseFilter courseFilter)
     {
         return await data.Courses.CountAsync();
     }
@@ -75,5 +76,4 @@ public class CourseRepository(DataBase dataBase) : ICourseRepository
         var res = await data.SaveChangesAsync();
         return res > 0;
     }
-
 }

@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -29,25 +30,25 @@ public class GroupRepository(DataBase data1) : IGroupRepository
         return res > 0;
     }
 
-    public async Task<int> GetEmptyGroups()
+    public async Task<int> GetEmptyGroups(GroupFilters groupFilters)
     {
         return await data.Groupes.Where(x => x.GroupName.Any())
         .Select(x => x.GroupsId).FirstOrDefaultAsync();
     }
 
 
-    public async Task<Groups> GetGroup(int id)
+    public async Task<Groups> GetGroup(GroupFilters groupFilters, int id)
     {
         var res = await data.Groupes.FirstOrDefaultAsync(x => x.GroupsId == id);
         return res??new();
     }
 
-    public async Task<List<Groups>> GetGroups()
+    public async Task<List<Groups>> GetGroups(GroupFilters groupFilters)
     {
         return await data.Groupes.ToListAsync();
     }
 
-    public async Task<int> GetStudentsPerGroup()
+    public async Task<int> GetStudentsPerGroup(GroupFilters groupFilters)
     {
         return await data.Groupes.CountAsync();
     }

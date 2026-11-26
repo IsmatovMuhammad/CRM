@@ -3,6 +3,7 @@ using System.Reflection;
 using Application.DTOs.Mentor;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Repository;
@@ -36,9 +37,9 @@ public class MentorService(IMentorRepository repository) : IMentorService
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Mentor not deleted !");
     }
 
-    public async Task<ApiResponse<MentorResponseDto>> GetMentor(int id)
+    public async Task<ApiResponse<MentorResponseDto>> GetMentor(MentorFilter? mentorFilter, int id)
     {
-        var con = await service.GetMentor(id);
+        var con = await service.GetMentor(mentorFilter, id);
         var men = new MentorResponseDto
         {
             MentorId = con.MentorId,
@@ -50,9 +51,9 @@ public class MentorService(IMentorRepository repository) : IMentorService
         return new ApiResponse<MentorResponseDto>(HttpStatusCode.OK, "Mentor by id. ", men);
     }
 
-    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentors()
+    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentors(MentorFilter? mentorFilter)
     {
-        var con = await service.GetMentors();
+        var con = await service.GetMentors(mentorFilter);
         var men = con.Select(s => new MentorResponseDto
         {
             MentorId = s.MentorId,
@@ -65,9 +66,9 @@ public class MentorService(IMentorRepository repository) : IMentorService
         return new ApiResponse<List<MentorResponseDto>>(HttpStatusCode.OK, "List of Metor", men);
     }
 
-    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentorsWithMultipleCourses()
+    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentorsWithMultipleCourses(MentorFilter? mentorFilter)
     {
-        var con = await service.GetMentorsWithMultipleCourses();
+        var con = await service.GetMentorsWithMultipleCourses(mentorFilter);
         var men = con.Select(s => new MentorResponseDto
         {
             MentorId = s.MentorId,
@@ -80,9 +81,9 @@ public class MentorService(IMentorRepository repository) : IMentorService
         return new ApiResponse<List<MentorResponseDto>>(HttpStatusCode.OK, " Mentir with multiple course. ", men);
     }
 
-    public async Task<ApiResponse<MentorResponseDto>> GetMentorWithMostStudents()
+    public async Task<ApiResponse<MentorResponseDto>> GetMentorWithMostStudents(MentorFilter? mentorFilter)
     {
-        var con = await service.GetMentorWithMostStudents();
+        var con = await service.GetMentorWithMostStudents(mentorFilter);
         var men = new MentorResponseDto
         {
             MentorId = con.MentorId,
@@ -94,9 +95,9 @@ public class MentorService(IMentorRepository repository) : IMentorService
         return new ApiResponse<MentorResponseDto>(HttpStatusCode.OK, "Mentor with Most Student", men);
     }
 
-    public async Task<ApiResponse<int>> GetTotalMentorsCount()
+    public async Task<ApiResponse<int>> GetTotalMentorsCount(MentorFilter? mentorFilter)
     {
-        var con = await service.GetTotalMentorsCount();
+        var con = await service.GetTotalMentorsCount(mentorFilter);
         return new ApiResponse<int>(HttpStatusCode.OK, "Total Mentor Count. ", con);
     }
 

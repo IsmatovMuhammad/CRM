@@ -4,6 +4,7 @@ using Application.DTOs.StudentGroup;
 using Application.Interfaces;
 using Application.Responses;
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -38,9 +39,9 @@ public class StudentService(IStudentRepository studentRepository) : IStudentServ
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Student not deleted !");
     }
 
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetDroppedOutStudents()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetDroppedOutStudents(StudentFilters? studentFilters)
     {
-        var con = await repository.GetDroppedOutStudents();
+        var con = await repository.GetDroppedOutStudents(studentFilters);
         var res = con.Select(s => new StudentGroupResponseDto
         {
             StudentGroupId = s.StudentGroupId,
@@ -51,9 +52,9 @@ public class StudentService(IStudentRepository studentRepository) : IStudentServ
         return new ApiResponse<List<StudentGroupResponseDto>>(HttpStatusCode.OK, "Dropped out Student !", res);
     }
 
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetGraduatedStudents()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetGraduatedStudents(StudentFilters? studentFilters)
     {
-        var con = await repository.GetGraduatedStudents();
+        var con = await repository.GetGraduatedStudents(studentFilters);
         var res = con.Select(s => new StudentGroupResponseDto
         {
             StudentGroupId = s.StudentGroupId,
@@ -64,9 +65,9 @@ public class StudentService(IStudentRepository studentRepository) : IStudentServ
         return new ApiResponse<List<StudentGroupResponseDto>>(HttpStatusCode.OK, "Dropped out Student !", res);
     }
 
-    public async Task<ApiResponse<StudentResponse>> GetStudentAsync(int id)
+    public async Task<ApiResponse<StudentResponse>> GetStudentAsync(StudentFilters? studentFilters, int id)
     {
-        var con = await repository.GetStudentAsync(id);
+        var con = await repository.GetStudentAsync(studentFilters, id);
         var res = new StudentResponse
         {
             StudentId = con.StudentId,
@@ -78,9 +79,9 @@ public class StudentService(IStudentRepository studentRepository) : IStudentServ
         return new ApiResponse<StudentResponse>(HttpStatusCode.OK, "Student by id. ", res);
     }
 
-    public async Task<ApiResponse<List<StudentResponse>>> GetStudentsAsync()
+    public async Task<ApiResponse<List<StudentResponse>>> GetStudentsAsync(StudentFilters? studentFilters)
     {
-        var con = await repository.GetStudentsAsync();
+        var con = await repository.GetStudentsAsync(studentFilters);
         var res = con.Select(s => new StudentResponse
         {
             StudentId = s.StudentId,
@@ -92,9 +93,9 @@ public class StudentService(IStudentRepository studentRepository) : IStudentServ
         return new ApiResponse<List<StudentResponse>>(HttpStatusCode.OK, "List Of Student", res);
     }
 
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentsWithGroupsAsync()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentsWithGroupsAsync(StudentFilters? studentFilters)
     {
-        var con = await repository.GetStudentsWithGroupsAsync();
+        var con = await repository.GetStudentsWithGroupsAsync(studentFilters);
         var res = con.Select(s => new StudentGroupResponseDto
         {
             StudentGroupId = s.StudentGroupId,
@@ -105,9 +106,9 @@ public class StudentService(IStudentRepository studentRepository) : IStudentServ
         return new ApiResponse<List<StudentGroupResponseDto>>(HttpStatusCode.OK, "Student With Group. ", res);
     }
 
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentsWithoutGroupsAsync()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentsWithoutGroupsAsync(StudentFilters? studentFilters)
     {
-        var con = await repository.GetStudentsWithoutGroupsAsync();
+        var con = await repository.GetStudentsWithoutGroupsAsync(studentFilters);
         var res = con.Select(s => new StudentGroupResponseDto
         {
             StudentGroupId = s.StudentGroupId,
@@ -118,9 +119,9 @@ public class StudentService(IStudentRepository studentRepository) : IStudentServ
         return new ApiResponse<List<StudentGroupResponseDto>>(HttpStatusCode.OK, "Student without group. ", res);
     }
 
-    public async Task<ApiResponse<int>> GetTotalStudentsCountAsync()
+    public async Task<ApiResponse<int>> GetTotalStudentsCountAsync(StudentFilters? studentFilters)
     {
-        var con = await repository.GetTotalStudentsCountAsync();
+        var con = await repository.GetTotalStudentsCountAsync(studentFilters);
         return new ApiResponse<int>(HttpStatusCode.OK, "Total student count. ", con);
     }
 

@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Dapper;
 using Domain.Enum;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -30,38 +31,38 @@ public class StudentRepository(DataBase dataBase) : IStudentRepository
         return res > 0;
     }
 
-    public async Task<List<StudentGroup>> GetDroppedOutStudents()
+    public async Task<List<StudentGroup>> GetDroppedOutStudents(StudentFilters studentFilters)
     {
         return await data.StudentGroups.Where(x => x.Status == StudentGroupStatus.left).ToListAsync();
     }
 
-    public async Task<List<StudentGroup>> GetGraduatedStudents()
+    public async Task<List<StudentGroup>> GetGraduatedStudents(StudentFilters studentFilters)
     {
         return await data.StudentGroups.Where(x => x.Status == StudentGroupStatus.fineshed).ToListAsync();
     }
 
-    public async Task<Student> GetStudentAsync(int id)
+    public async Task<Student> GetStudentAsync(StudentFilters studentFilters, int id)
     {
         var res = await data.Students.FirstOrDefaultAsync(x => x.StudentId == id);
         return res??new();
     }
 
-    public async Task<List<Student>> GetStudentsAsync()
+    public async Task<List<Student>> GetStudentsAsync(StudentFilters studentFilters)
     {
         return await data.Students.ToListAsync();
     }
 
-    public async Task<List<StudentGroup>> GetStudentsWithGroupsAsync()
+    public async Task<List<StudentGroup>> GetStudentsWithGroupsAsync(StudentFilters studentFilters)
     {
         return null!;
     }
 
-    public async Task<List<StudentGroup>> GetStudentsWithoutGroupsAsync()
+    public async Task<List<StudentGroup>> GetStudentsWithoutGroupsAsync(StudentFilters studentFilters)
     {
         return null!;
     }
 
-    public async Task<int> GetTotalStudentsCountAsync()
+    public async Task<int> GetTotalStudentsCountAsync(StudentFilters studentFilters)
     {
         return await data.Students.CountAsync();
     }
@@ -80,5 +81,4 @@ public class StudentRepository(DataBase dataBase) : IStudentRepository
         var res = await data.SaveChangesAsync();
         return res > 0;
     }
-
 }

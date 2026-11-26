@@ -3,6 +3,7 @@ using System.Net;
 using Application.DTOs.Course;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filter;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Repository;
@@ -36,9 +37,9 @@ public class CourseService(ICourseRepository courserepo) : ICourseService
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "Course not deleted !");
     }
 
-    public async Task<ApiResponse<CourseResponseDto>> GetCourseAsync(int id)
+    public async Task<ApiResponse<CourseResponseDto>> GetCourseAsync(CourseFilter? courseFilter, int id)
     {
-        var con = await repository.GetCourseAsync(id);
+        var con = await repository.GetCourseAsync(courseFilter, id);
         var res = new CourseResponseDto
         {
             CourseId = con.CourseId,
@@ -49,9 +50,9 @@ public class CourseService(ICourseRepository courserepo) : ICourseService
         return new ApiResponse<CourseResponseDto>(HttpStatusCode.OK, "Course by id. ", res);
     }
 
-    public async Task<ApiResponse<List<CourseResponseDto>>> GetCoursesAsync()
+    public async Task<ApiResponse<List<CourseResponseDto>>> GetCoursesAsync(CourseFilter? courseFilter)
     {
-        var con = await repository.GetCoursesAsync();
+        var con = await repository.GetCoursesAsync(courseFilter);
         var res = con.Select(s => new CourseResponseDto
         {
             CourseId = s.CourseId,
@@ -62,27 +63,27 @@ public class CourseService(ICourseRepository courserepo) : ICourseService
         return new ApiResponse<List<CourseResponseDto>>(HttpStatusCode.OK, "List of course. ", res);
     }
 
-    public async Task<ApiResponse<int>> GetLeastPopularCourses()
+    public async Task<ApiResponse<int>> GetLeastPopularCourses(CourseFilter? courseFilter)
     {
-        var con = await repository.GetLeastPopularCourses();
+        var con = await repository.GetLeastPopularCourses(courseFilter);
         return new ApiResponse<int>(HttpStatusCode.OK, "Popular course", con);
     }
 
-    public async Task<ApiResponse<int>> GetStudentsPerCourse()
+    public async Task<ApiResponse<int>> GetStudentsPerCourse(CourseFilter? courseFilter)
     {
-        var con = await repository.GetStudentsPerCourse();
+        var con = await repository.GetStudentsPerCourse(courseFilter);
         return new ApiResponse<int>(HttpStatusCode.OK, "Student per course", con);
     }
 
-    public async Task<ApiResponse<List<Course>>> GetTopThreeCourses()
+    public async Task<ApiResponse<List<Course>>> GetTopThreeCourses(CourseFilter? courseFilter)
     {
-        var con = await repository.GetTopThreeCourses();
+        var con = await repository.GetTopThreeCourses(courseFilter);
         return new ApiResponse<List<Course>>(HttpStatusCode.OK, "Top three course. ", con);
     }
 
-    public async Task<ApiResponse<int>> GetTotalCoursesCountAsync()
+    public async Task<ApiResponse<int>> GetTotalCoursesCountAsync(CourseFilter? courseFilter)
     {
-        var con = await repository.GetTotalCoursesCountAsync();
+        var con = await repository.GetTotalCoursesCountAsync(courseFilter);
         return new ApiResponse<int>(HttpStatusCode.OK, "Total course count. ", con);
     }
 

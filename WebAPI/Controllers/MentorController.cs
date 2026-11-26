@@ -3,6 +3,7 @@ using Application.DTOs.Mentor;
 using Application.Interfaces;
 using Application.Responses;
 using Application.Service;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,58 +21,50 @@ public class MentorController(
     private ILogger<MentorController> _logger = logger;
     
     [HttpGet]
-    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentors()
+    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentors(MentorFilter mentorFilter)
     {
-        _logger.LogInformation("List of Mentor. {Time}", DateTime.Now);
-        return await service.GetMentors();
+        return await service.GetMentors(mentorFilter);
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<MentorResponseDto>> GetMentor(int id)
+    public async Task<ApiResponse<MentorResponseDto>> GetMentor(MentorFilter mentorFilter, int id)
     {
-        _logger.LogInformation("Mentor by id. {Time}", DateTime.Now);
-        return await service.GetMentor(id);
+        return await service.GetMentor(mentorFilter, id);
     }
 
     [HttpPost]
     public async Task<ApiResponse<bool>> AddMentor(MentorCreateDto mentor)
     {
-        _logger.LogInformation("Mentor added ! {Time}", DateTime.Now);
         return await service.AddMentor(mentor);
     }
 
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeletedMentor(int id)
     {
-        _logger.LogInformation("Mentor deleted. {Time}", DateTime.Now);
         return await service.DeleteMentor(id);
     }
 
     [HttpPut]
     public async Task<ApiResponse<bool>> UpdateMentor(int id, MentorUpdateDto mentor)
     {
-        _logger.LogInformation("Mentor updated ! {Time}", DateTime.Now);
         return await service.UpdateMentor(id, mentor);
     }
 
     [HttpGet("total-mentor-count")]
-    public async Task<ApiResponse<int>> GetTotalMentorCount()
+    public async Task<ApiResponse<int>> GetTotalMentorCount(MentorFilter mentorFilter)
     {
-        _logger.LogInformation("Total mentor count {Time}", DateTime.Now);
-        return await service.GetTotalMentorsCount();
+        return await service.GetTotalMentorsCount(mentorFilter);
     }
 
     [HttpGet("mentor-with most-student")]
-    public async Task<ApiResponse<MentorResponseDto>> GetMentorWithMostStudent()
+    public async Task<ApiResponse<MentorResponseDto>> GetMentorWithMostStudent(MentorFilter mentorFilter)
     {
-        _logger.LogInformation("Mentor with most student {Time}", DateTime.Now);
-        return await service.GetMentorWithMostStudents();
+        return await service.GetMentorWithMostStudents(mentorFilter);
     }
 
     [HttpGet("mentor-with-multiole-course")]
-    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentorWithMultipleCourse()
+    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentorWithMultipleCourse(MentorFilter mentorFilter)
     {
-        _logger.LogInformation("Mentor With Multiple Course {Time}", DateTime.Now);
-        return await service.GetMentorsWithMultipleCourses();
+        return await service.GetMentorsWithMultipleCourses(mentorFilter);
     }
 }

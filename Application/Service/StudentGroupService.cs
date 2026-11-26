@@ -2,6 +2,7 @@ using System.Net;
 using Application.DTOs.StudentGroup;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Repository;
@@ -34,15 +35,15 @@ public class StudentGroupService(IStudentGroupRepository repository1) : IStudent
         : new ApiResponse<bool>(HttpStatusCode.InternalServerError, "StudentGroup not deleted !");
     }
 
-    public async Task<ApiResponse<int>> GetAllStartDates()
+    public async Task<ApiResponse<int>> GetAllStartDates(StudentGroupFilter? studentGroupFilter)
     {
-        var con = await repository.GetAllStartDates();
+        var con = await repository.GetAllStartDates(studentGroupFilter);
         return new ApiResponse<int>(HttpStatusCode.OK, "All start dates !", con);
     }
 
-    public async Task<ApiResponse<StudentGroupResponseDto>> GetStudentGroup(int id)
+    public async Task<ApiResponse<StudentGroupResponseDto>> GetStudentGroup(StudentGroupFilter? studentGroupFilter, int id)
     {
-        var con = await repository.GetStudentGroup(id);
+        var con = await repository.GetStudentGroup(studentGroupFilter, id);
         var res = new StudentGroupResponseDto
         {
             StudentGroupId = con.StudentGroupId,
@@ -53,9 +54,9 @@ public class StudentGroupService(IStudentGroupRepository repository1) : IStudent
         return new ApiResponse<StudentGroupResponseDto>(HttpStatusCode.OK, "StudentGroup by id. ", res);
     }
 
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentGroups()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentGroups(StudentGroupFilter? studentGroupFilter)
     {
-        var con = await repository.GetStudentGroups();
+        var con = await repository.GetStudentGroups(studentGroupFilter);
         var res = con.Select(s => new StudentGroupResponseDto
         {
             StudentGroupId = s.StudentGroupId,

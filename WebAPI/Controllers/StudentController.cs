@@ -2,6 +2,7 @@ using Application.DTOs.Student;
 using Application.DTOs.StudentGroup;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,72 +19,62 @@ public class StudentController(
     private IStudentService service = studentService;
     private ILogger<StudentController> _logger = logger;
     [HttpGet]
-    public async Task<ApiResponse<List<StudentResponse>>> GetStudents()
+    public async Task<ApiResponse<List<StudentResponse>>> GetStudents(StudentFilters studentFilters)
     {
-        _logger.LogInformation("List of Student {Time}", DateTime.Now);
-        return await service.GetStudentsAsync();
+        return await service.GetStudentsAsync(studentFilters);
     }
     
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<StudentResponse>> GetStduent(int id)
+    public async Task<ApiResponse<StudentResponse>> GetStduent(StudentFilters studentFilters, int id)
     {
-        _logger.LogInformation("Student by id {Time}", DateTime.Now);
-        return await service.GetStudentAsync(id);
+        return await service.GetStudentAsync(studentFilters, id);
     }
 
     [HttpPost]
     public async Task<ApiResponse<bool>> AddStudent(StudentCreateDto student)
     {
-        _logger.LogInformation("Student added {Time}", DateTime.Now);
         return await service.AddStudentAsync(student);
     }
 
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeleteStudent(int id)
     {
-        _logger.LogInformation("Student deleted {Time}", DateTime.Now);
         return await service.DeleteStudentAsync(id);
     }
     
     [HttpPut]
     public async Task<ApiResponse<bool>> UpdateStudent(int id, StudentUpdateDto student)
     {
-        _logger.LogInformation("Student updated {Time}", DateTime.Now);
         return await service.UpdateStudentAsync(id, student);
     }
 
     [HttpGet("total-student-count")]
-    public async Task<ApiResponse<int>> GetTotalStudentCount()
+    public async Task<ApiResponse<int>> GetTotalStudentCount(StudentFilters studentFilters)
     {
-        _logger.LogInformation("total student {Time}", DateTime.Now);
-        return await service.GetTotalStudentsCountAsync();
+        return await service.GetTotalStudentsCountAsync(studentFilters);
     }
 
     [HttpGet("Student-with-group")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithGroup()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithGroup(StudentFilters studentFilters)
     {
-        _logger.LogInformation("Student with group {Time}", DateTime.Now);
-        return await service.GetStudentsWithGroupsAsync();
+        return await service.GetStudentsWithGroupsAsync(studentFilters);
     }
 
     [HttpGet("Student-without-group")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithoutGruop()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithoutGruop(StudentFilters studentFilters)
     {
-        _logger.LogInformation("Student without group {Time}", DateTime.Now);
-        return await service.GetStudentsWithoutGroupsAsync();
+        return await service.GetStudentsWithoutGroupsAsync(studentFilters);
     }
 
     [HttpGet("dropped-out-student")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetDroppedOutStudent()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetDroppedOutStudent(StudentFilters studentFilters)
     {
-        _logger.LogInformation("Get dropped Student {Time}", DateTime.Now);
-        return await service.GetDroppedOutStudents();
+        return await service.GetDroppedOutStudents(studentFilters);
     }
 
     [HttpGet("graduated-student")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetGraduatedStudent()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetGraduatedStudent(StudentFilters studentFilters)
     {
-        _logger.LogInformation("Graduated Student {Time}", DateTime.Now);
-        return await service.GetGraduatedStudents();
+        return await service.GetGraduatedStudents(studentFilters);
     }
 }

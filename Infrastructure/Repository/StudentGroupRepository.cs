@@ -1,4 +1,5 @@
     using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -27,19 +28,19 @@ public class StudentGroupRepository(DataBase dataBase) : IStudentGroupRepository
         return res > 0;
     }
 
-    public async Task<int> GetAllStartDates()
+    public async Task<int> GetAllStartDates(StudentGroupFilter studentGroupFilter)
     {
         return 0;
     }
 
 
-    public async Task<StudentGroup> GetStudentGroup(int id)
+    public async Task<StudentGroup> GetStudentGroup(StudentGroupFilter studentGroupFilter, int id)
     {
         var res = await data.StudentGroups.FirstOrDefaultAsync(x => x.StudentGroupId == id);
         return res??new();
     }
 
-    public async Task<List<StudentGroup>> GetStudentGroups()
+    public async Task<List<StudentGroup>> GetStudentGroups(StudentGroupFilter studentGroupFilter)
     {
         return await data.StudentGroups.ToListAsync();
     }

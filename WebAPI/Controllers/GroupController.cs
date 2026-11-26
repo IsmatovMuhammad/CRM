@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Application.DTOs.Group;
 using Application.Interfaces;
 using Application.Responses;
+using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebAPI.Controllers;
@@ -18,51 +19,44 @@ public class GroupController(
     private ILogger<GroupController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<GroupResponseDto>>> GetGroups()
+    public async Task<ApiResponse<List<GroupResponseDto>>> GetGroups(GroupFilters groupFilters)
     {
-        _logger.LogInformation("List of Group {Time}", DateTime.Now);
-        return await service.GetGroups();
+        return await service.GetGroups(groupFilters);
     }
 
     [HttpPost]
     public async Task<ApiResponse<bool>> AddGroup(GroupCreateDto group)
     {
-        _logger.LogInformation("Group added {Time}", DateTime.Now);
         return await service.AddGroupAsync(group);
     }
 
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeleteGroup(int id)
     {
-        _logger.LogInformation("Group deleted {Time}", DateTime.Now);
         return await service.DeleteGroupAsync(id);
     }
 
     [HttpPut]
     public async Task<ApiResponse<bool>> UpdateGroup(int id, GroupUpdateDto group)
     {
-        _logger.LogInformation("Group updated {Time}", DateTime.Now);
         return await service.UpdateGroupAsync(id, group);
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<GroupResponseDto>> GetGroup(int id)
+    public async Task<ApiResponse<GroupResponseDto>> GetGroup(GroupFilters groupFilters, int id)
     {
-        _logger.LogInformation("Group by id {Time}", DateTime.Now);
-        return await service.GetGroup(id);
+        return await service.GetGroup(groupFilters, id);
     }
 
     [HttpGet("student-per-group")]
-    public async Task<ApiResponse<int>> GetStudentsPerGroup()
+    public async Task<ApiResponse<int>> GetStudentsPerGroup(GroupFilters groupFilters)
     {
-        _logger.LogInformation("Student per Group {Time}", DateTime.Now);
-        return await service.GetStudentsPerGroup();
+        return await service.GetStudentsPerGroup(groupFilters);
     }
 
     [HttpGet("empty-group")]
-    public async Task<ApiResponse<int>> GetEmptyGroups()
+    public async Task<ApiResponse<int>> GetEmptyGroups(GroupFilters groupFilters)
     {
-        _logger.LogInformation("Get empty group {Time}", DateTime.Now);
-        return await service.GetEmptyGroups();
+        return await service.GetEmptyGroups(groupFilters);
     }
 }

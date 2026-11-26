@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Dapper;
+using Domain.Filters;
 using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Data;
@@ -28,30 +29,30 @@ public class MentorRepository(DataBase dataBase) : IMentorRepository
         return res > 0;
     }
 
-    public async Task<Mentor> GetMentor(int id)
+    public async Task<Mentor> GetMentor(MentorFilter mentorFilter, int id)
     {
         var res = await data.Mentors.FirstOrDefaultAsync(x => x.MentorId == id);
         return res??new();
     }
 
-    public async Task<List<Mentor>> GetMentors()
+    public async Task<List<Mentor>> GetMentors(MentorFilter mentorFilter)
     {
         return await data.Mentors.ToListAsync();   
     }
 
-    public async Task<List<Mentor>> GetMentorsWithMultipleCourses()
+    public async Task<List<Mentor>> GetMentorsWithMultipleCourses(MentorFilter mentorFilter)
     {
         return null!;
     }
 
 
-    public async Task<Mentor> GetMentorWithMostStudents()
+    public async Task<Mentor> GetMentorWithMostStudents(MentorFilter mentorFilter)
     {
         return null!;
     }
 
 
-    public async Task<int> GetTotalMentorsCount()
+    public async Task<int> GetTotalMentorsCount(MentorFilter mentorFilter)
     {
         return await data.Mentors.CountAsync();
     }

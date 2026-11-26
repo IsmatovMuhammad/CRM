@@ -2,6 +2,7 @@ using Application.DTOs.Course;
 using Application.Interfaces;
 using Application.Responses;
 using Application.Service;
+using Domain.Filter;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,65 +21,56 @@ public class CourseController(
     private ILogger<CourseController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<CourseResponseDto>>> GetCourses()
+    public async Task<ApiResponse<List<CourseResponseDto>>> GetCourses(CourseFilter? courseFilter)
     {
-        _logger.LogInformation("List of Course. {Time}", DateTime.Now);
-        return await service.GetCoursesAsync();
+        return await service.GetCoursesAsync(courseFilter);
     }
 
     [HttpPost]
     public async Task<ApiResponse<bool>> AddCourse(CourseCreateDto course)
     {
-        _logger.LogInformation("Course Added {Time}", DateTime.Now);
         return await service.AddCourseAsync(course);
     }
 
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeleteCourse(int id)
     {
-        _logger.LogInformation("Course deleted {Time}", DateTime.Now);
         return await service.DeleteCourseAsync(id);
     }
 
     [HttpPut]
     public async Task<ApiResponse<bool>> UpdateCourse(int id, CourseUpdateDto course)
     {
-        _logger.LogInformation("Course updated {Time}", DateTime.Now);
         return await service.UpdateCourseAsync(id, course);
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<CourseResponseDto>> GetCourse(int id)
+    public async Task<ApiResponse<CourseResponseDto>> GetCourse(CourseFilter? courseFilter, int id)
     {
-        _logger.LogInformation("Course by id {Time}", DateTime.Now);
-        return await service.GetCourseAsync(id);
+        return await service.GetCourseAsync(courseFilter, id);
     }
 
     [HttpGet("least-popular")]
-    public async Task<ApiResponse<int>> GetLeastPopularCourses()
+    public async Task<ApiResponse<int>> GetLeastPopularCourses(CourseFilter? courseFilter)
     {
-        _logger.LogInformation("Least popular course {Time}", DateTime.Now);
-        return await service.GetLeastPopularCourses();
+        return await service.GetLeastPopularCourses(courseFilter);
     }
 
     [HttpGet("top-tree")]
-    public async Task<ApiResponse<int>> GetTopThreeCourses()
+    public async Task<ApiResponse<List<Course>>> GetTopThreeCourses(CourseFilter? courseFilter)
     {
-        _logger.LogInformation("Top three course {Time}", DateTime.Now);
-        return await service.GetTopThreeCourses();
+        return await service.GetTopThreeCourses(courseFilter);
     }
 
     [HttpGet("students-per-course")]
-    public async Task<ApiResponse<int>> GetStudentsPerCourse()
+    public async Task<ApiResponse<int>> GetStudentsPerCourse(CourseFilter? courseFilter)
     {
-        _logger.LogInformation("Student per course {Time}", DateTime.Now);
-        return await service.GetStudentsPerCourse();
+        return await service.GetStudentsPerCourse(courseFilter);
     }
 
     [HttpGet("total-count")]
-    public async Task<ApiResponse<int>> GetTotalCoursesCount()
+    public async Task<ApiResponse<int>> GetTotalCoursesCount(CourseFilter? courseFilter)
     {
-        _logger.LogInformation("Total course count {Time}", DateTime.Now);
-        return await service.GetTotalCoursesCountAsync();
+        return await service.GetTotalCoursesCountAsync(courseFilter);
     }
 }

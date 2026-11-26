@@ -2,6 +2,7 @@ using Application.DTOs.StudentGroup;
 using Application.Interfaces;
 using Application.Responses;
 using Application.Service;
+using Domain.Filters;
 using Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
@@ -20,44 +21,38 @@ public class StudentGroupController(
     private ILogger<StudentGroupController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentGroups()
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentGroups(StudentGroupFilter studentGroupFilter)
     {
-        _logger.LogInformation("List of Studentgroup {Time}", DateTime.Now);
-        return await service.GetStudentGroups();
+        return await service.GetStudentGroups(studentGroupFilter);
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<StudentGroupResponseDto>> GetStudentGroup(int id)
+    public async Task<ApiResponse<StudentGroupResponseDto>> GetStudentGroup(StudentGroupFilter studentGroupFilter, int id)
     {
-        _logger.LogInformation("Studentgroup by id {Time}", DateTime.Now);
-        return await service.GetStudentGroup(id);
+        return await service.GetStudentGroup(studentGroupFilter, id);
     }
 
     [HttpPost]
     public async Task<ApiResponse<bool>> AddStudentGroup(StudentGroupCreateDto studentGroup)
     {
-        _logger.LogInformation("Studentgroup added {Time}", DateTime.Now);
         return await service.AddStudentGroup(studentGroup);
     }
 
     [HttpDelete]
     public async Task<ApiResponse<bool>> DeletedStudentGroup(int id)
     {
-        _logger.LogInformation("Studentgroup deleted {Time}", DateTime.Now);
         return await service.DeleteStudentGroup(id);
     }
 
     [HttpPut]
     public async Task<ApiResponse<bool>> UpdateStudentGroup(int id, StudentGroupUpdateDto studentGroup)
     {
-        _logger.LogInformation("Studentgroup updated {Time}", DateTime.Now);
         return await service.UpdateStudentGroup(id, studentGroup);
     }
 
     [HttpGet("start-dates")]
-    public async Task<ApiResponse<int>> GetAllStartDates()
+    public async Task<ApiResponse<int>> GetAllStartDates(StudentGroupFilter studentGroupFilter)
     {
-        _logger.LogInformation("Start dates by id {Time}", DateTime.Now);
-        return await service.GetAllStartDates();
+        return await service.GetAllStartDates(studentGroupFilter);
     }
 }
