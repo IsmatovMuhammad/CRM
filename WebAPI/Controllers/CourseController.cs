@@ -21,7 +21,7 @@ public class CourseController(
     private ILogger<CourseController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<CourseResponseDto>>> GetCourses(CourseFilter? courseFilter)
+    public async Task<ApiResponse<List<CourseResponseDto>>> GetCourses([FromQuery] CourseFilter? courseFilter)
     {
         return await service.GetCoursesAsync(courseFilter);
     }
@@ -45,31 +45,31 @@ public class CourseController(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<CourseResponseDto>> GetCourse(CourseFilter? courseFilter, int id)
+    public async Task<ApiResponse<CourseResponseDto>> GetCourse([FromQuery] CourseFilter? courseFilter, int id)
     {
         return await service.GetCourseAsync(courseFilter, id);
     }
 
     [HttpGet("least-popular")]
-    public async Task<ApiResponse<int>> GetLeastPopularCourses(CourseFilter? courseFilter)
+    public async Task<ApiResponse<int>> GetLeastPopularCourses([FromQuery] CourseFilter? courseFilter)
     {
         return await service.GetLeastPopularCourses(courseFilter);
     }
 
     [HttpGet("top-tree")]
-    public async Task<ApiResponse<List<Course>>> GetTopThreeCourses(CourseFilter? courseFilter)
+    public async Task<ApiResponse<List<Course>>> GetTopThreeCourses([FromQuery] CourseFilter? courseFilter)
     {
         return await service.GetTopThreeCourses(courseFilter);
     }
 
     [HttpGet("students-per-course")]
-    public async Task<ApiResponse<int>> GetStudentsPerCourse(CourseFilter? courseFilter)
+    public async Task<ApiResponse<int>> GetStudentsPerCourse([FromQuery] CourseFilter? courseFilter)
     {
         return await service.GetStudentsPerCourse(courseFilter);
     }
 
     [HttpGet("total-count")]
-    public async Task<ApiResponse<int>> GetTotalCoursesCount(CourseFilter? courseFilter)
+    public async Task<ApiResponse<int>> GetTotalCoursesCount([FromQuery] CourseFilter? courseFilter)
     {
         return await service.GetTotalCoursesCountAsync(courseFilter);
     }

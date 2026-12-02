@@ -21,13 +21,13 @@ public class StudentGroupController(
     private ILogger<StudentGroupController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentGroups(StudentGroupFilter studentGroupFilter)
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentGroups([FromQuery] StudentGroupFilter studentGroupFilter)
     {
         return await service.GetStudentGroups(studentGroupFilter);
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<StudentGroupResponseDto>> GetStudentGroup(StudentGroupFilter studentGroupFilter, int id)
+    public async Task<ApiResponse<StudentGroupResponseDto>> GetStudentGroup([FromQuery] StudentGroupFilter studentGroupFilter, int id)
     {
         return await service.GetStudentGroup(studentGroupFilter, id);
     }
@@ -51,7 +51,7 @@ public class StudentGroupController(
     }
 
     [HttpGet("start-dates")]
-    public async Task<ApiResponse<int>> GetAllStartDates(StudentGroupFilter studentGroupFilter)
+    public async Task<ApiResponse<int>> GetAllStartDates([FromQuery] StudentGroupFilter studentGroupFilter)
     {
         return await service.GetAllStartDates(studentGroupFilter);
     }

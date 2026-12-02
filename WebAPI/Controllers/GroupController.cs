@@ -19,7 +19,7 @@ public class GroupController(
     private ILogger<GroupController> _logger = logger;
 
     [HttpGet]
-    public async Task<ApiResponse<List<GroupResponseDto>>> GetGroups(GroupFilters groupFilters)
+    public async Task<ApiResponse<List<GroupResponseDto>>> GetGroups([FromQuery] GroupFilters groupFilters)
     {
         return await service.GetGroups(groupFilters);
     }
@@ -43,19 +43,19 @@ public class GroupController(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<GroupResponseDto>> GetGroup(GroupFilters groupFilters, int id)
+    public async Task<ApiResponse<GroupResponseDto>> GetGroup([FromQuery] GroupFilters groupFilters, int id)
     {
         return await service.GetGroup(groupFilters, id);
     }
 
     [HttpGet("student-per-group")]
-    public async Task<ApiResponse<int>> GetStudentsPerGroup(GroupFilters groupFilters)
+    public async Task<ApiResponse<int>> GetStudentsPerGroup([FromQuery] GroupFilters groupFilters)
     {
         return await service.GetStudentsPerGroup(groupFilters);
     }
 
     [HttpGet("empty-group")]
-    public async Task<ApiResponse<int>> GetEmptyGroups(GroupFilters groupFilters)
+    public async Task<ApiResponse<int>> GetEmptyGroups([FromQuery] GroupFilters groupFilters)
     {
         return await service.GetEmptyGroups(groupFilters);
     }

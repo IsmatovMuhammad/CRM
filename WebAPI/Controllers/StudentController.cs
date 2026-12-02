@@ -19,13 +19,13 @@ public class StudentController(
     private IStudentService service = studentService;
     private ILogger<StudentController> _logger = logger;
     [HttpGet]
-    public async Task<ApiResponse<List<StudentResponse>>> GetStudents(StudentFilters studentFilters)
+    public async Task<ApiResponse<List<StudentResponse>>> GetStudents([FromQuery] StudentFilters studentFilters)
     {
         return await service.GetStudentsAsync(studentFilters);
     }
     
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<StudentResponse>> GetStduent(StudentFilters studentFilters, int id)
+    public async Task<ApiResponse<StudentResponse>> GetStduent([FromQuery] StudentFilters studentFilters, int id)
     {
         return await service.GetStudentAsync(studentFilters, id);
     }
@@ -49,31 +49,31 @@ public class StudentController(
     }
 
     [HttpGet("total-student-count")]
-    public async Task<ApiResponse<int>> GetTotalStudentCount(StudentFilters studentFilters)
+    public async Task<ApiResponse<int>> GetTotalStudentCount([FromQuery] StudentFilters studentFilters)
     {
         return await service.GetTotalStudentsCountAsync(studentFilters);
     }
 
     [HttpGet("Student-with-group")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithGroup(StudentFilters studentFilters)
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithGroup([FromQuery] StudentFilters studentFilters)
     {
         return await service.GetStudentsWithGroupsAsync(studentFilters);
     }
 
     [HttpGet("Student-without-group")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithoutGruop(StudentFilters studentFilters)
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetStudentWithoutGruop([FromQuery] StudentFilters studentFilters)
     {
         return await service.GetStudentsWithoutGroupsAsync(studentFilters);
     }
 
     [HttpGet("dropped-out-student")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetDroppedOutStudent(StudentFilters studentFilters)
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetDroppedOutStudent([FromQuery] StudentFilters studentFilters)
     {
         return await service.GetDroppedOutStudents(studentFilters);
     }
 
     [HttpGet("graduated-student")]
-    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetGraduatedStudent(StudentFilters studentFilters)
+    public async Task<ApiResponse<List<StudentGroupResponseDto>>> GetGraduatedStudent([FromQuery] StudentFilters studentFilters)
     {
         return await service.GetGraduatedStudents(studentFilters);
     }

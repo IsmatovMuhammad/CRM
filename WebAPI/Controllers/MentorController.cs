@@ -21,13 +21,13 @@ public class MentorController(
     private ILogger<MentorController> _logger = logger;
     
     [HttpGet]
-    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentors(MentorFilter mentorFilter)
+    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentors([FromQuery] MentorFilter mentorFilter)
     {
         return await service.GetMentors(mentorFilter);
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ApiResponse<MentorResponseDto>> GetMentor(MentorFilter mentorFilter, int id)
+    public async Task<ApiResponse<MentorResponseDto>> GetMentor([FromQuery] MentorFilter mentorFilter, int id)
     {
         return await service.GetMentor(mentorFilter, id);
     }
@@ -51,19 +51,19 @@ public class MentorController(
     }
 
     [HttpGet("total-mentor-count")]
-    public async Task<ApiResponse<int>> GetTotalMentorCount(MentorFilter mentorFilter)
+    public async Task<ApiResponse<int>> GetTotalMentorCount([FromQuery] MentorFilter mentorFilter)
     {
         return await service.GetTotalMentorsCount(mentorFilter);
     }
 
     [HttpGet("mentor-with most-student")]
-    public async Task<ApiResponse<MentorResponseDto>> GetMentorWithMostStudent(MentorFilter mentorFilter)
+    public async Task<ApiResponse<MentorResponseDto>> GetMentorWithMostStudent([FromQuery] MentorFilter mentorFilter)
     {
         return await service.GetMentorWithMostStudents(mentorFilter);
     }
 
     [HttpGet("mentor-with-multiole-course")]
-    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentorWithMultipleCourse(MentorFilter mentorFilter)
+    public async Task<ApiResponse<List<MentorResponseDto>>> GetMentorWithMultipleCourse([FromQuery] MentorFilter mentorFilter)
     {
         return await service.GetMentorsWithMultipleCourses(mentorFilter);
     }
